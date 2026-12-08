@@ -1,0 +1,16 @@
+version: '2.4'
+# Deep-merged with layers/meta-balena/hostapp.yml, which declares the hostapp service.
+# Same extension as iot-gate-imx8plus.hostapp.yml: the d1d8 machine inherits the
+# iot-gate-imx8plus overrides, including the M7 device tree. Keep the two files in step.
+services:
+
+  remoteproc-runtime-ext:
+    image: __BUILD_OUTPUT__
+    network_mode: none
+    runtime: extension
+    x-build:
+      recipe: remoteproc-runtime-ext
+    labels:
+      io.balena.image.store: 'data'
+      io.balena.image.class: 'overlay'
+      io.balena.update.requires-reboot: '1'
