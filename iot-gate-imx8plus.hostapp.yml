@@ -1,0 +1,43 @@
+version: '2.4'
+# Deep-merged with layers/meta-balena/hostapp.yml, which declares the hostapp service.
+#
+# NOTE: the workflow picks this file by MACHINE, and the secure-boot workflow
+# (iot-gate-imx8plus-sb.yml) also builds MACHINE=iot-gate-imx8plus. The extension is
+# only meant for the non-secure-boot variant and nothing here has been checked on
+# secure boot, but this file will apply to that workflow too unless the pipeline
+# gains a way to tell the two apart. The extension's recipes live in
+# meta-balena-imx8mplus, which the secure-boot template lists as well, so that
+# build can find and build them.
+services:
+
+  # remoteproc-runtime hostapp extension: adds the containerd shim and runtime that
+  # let balenaEngine load firmware onto the Cortex-M7 (io.containerd.remoteproc.v1).
+  # Extend-only overlay: it adds files under /usr/bin and shadows nothing.
+  remoteproc-runtime-ext:
+    image: __BUILD_OUTPUT__
+    # Every service must set network_mode, see the note in the base hostapp.yml.
+    network_mode: none
+    # Routes the container to the extension runtime.
+    runtime: extension
+
+    # Behind a compose profile, so a fleet opts in after provisioning rather
+    # than every device carrying an extension it may not want. Activation is a
+    # POST to /resin/application_profile with activates__profile_name: nvidia.
+    profiles:
+      - remoteproc
+
+    x-build:
+      # Bitbake image target, in layers/meta-balena-imx8mplus/recipes-core/images.
+      # It is built in the same bitbake invocation as the hostapp OS, and the
+      # build produces remoteproc-runtime-ext-<MACHINE>.docker, the name the
+      # deploy step matches. x-build only accepts recipe and assets: per-service
+      # build args are rejected by the composition schema.
+      recipe: remoteproc-runtime-ext
+    # Must agree with the labels the image class emits at import
+    # (balena-hostapp-extension.bbclass). io.balena.image.os-version is left to the
+    # class: it carries the exact OS version of the build, which a static
+    # composition cannot know.
+    labels:
+      io.balena.image.store: 'data'
+      io.balena.image.class: 'overlay'
+      io.balena.update.requires-reboot: '1'
