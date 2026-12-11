@@ -19,6 +19,13 @@ services:
     network_mode: none
     # Routes the container to the extension runtime.
     runtime: extension
+
+    # Behind a compose profile, so a fleet opts in after provisioning rather
+    # than every device carrying an extension it may not want. Activation is a
+    # POST to /resin/application_profile with activates__profile_name: nvidia.
+    profiles:
+      - remoteproc
+
     x-build:
       # Bitbake image target, in layers/meta-balena-imx8mplus/recipes-core/images.
       # It is built in the same bitbake invocation as the hostapp OS, and the
