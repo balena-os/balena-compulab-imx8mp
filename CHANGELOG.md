@@ -2,6 +2,11 @@
 
 # v6.0.5
 
+# v9.0.6+rev3
+## (2026-12-11)
+
+* workflows: enable workflow call trigger [Ryan Cooke]
+
 # v9.0.6+rev2
 ## (2026-11-20)
 
