@@ -2,6 +2,21 @@
 
 # v6.0.5
 
+# v9.0.6+rev4
+## (2026-12-18)
+
+
+<details>
+<summary> Update balena-yocto-scripts to 39f8e18ebeb07aa7a8dbcaaa48bf3e3ae053c44e [balena-renovate[bot]] </summary>
+
+> ## balena-yocto-scripts-1.45.1
+> ### (2026-12-18)
+> 
+> * yocto-build-deploy: Drop run scripts from build logs and check for the signing key [Kyle Harding]
+> 
+
+</details>
+
 # v9.0.6+rev3
 ## (2026-12-11)
 

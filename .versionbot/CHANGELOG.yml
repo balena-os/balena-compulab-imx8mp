@@ -1,4 +1,42 @@
 - commits:
+    - subject: Update balena-yocto-scripts to 39f8e18ebeb07aa7a8dbcaaa48bf3e3ae053c44e
+      hash: 50bbb11edb69be96b0a1b79db08cd91ced60e68b
+      body: Update balena-yocto-scripts
+      footer:
+        Changelog-entry: Update balena-yocto-scripts to 39f8e18ebeb07aa7a8dbcaaa48bf3e3ae053c44e
+        changelog-entry: Update balena-yocto-scripts to 39f8e18ebeb07aa7a8dbcaaa48bf3e3ae053c44e
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: "yocto-build-deploy: Drop run scripts from build logs and check for the
+                signing key"
+              hash: 579b1e2f929ee37d595420ac33e14f17e607d9c2
+              body: >
+                Bitbake expands variables, including credentials, into the run.*
+                task
+
+                scripts. They are reproducible locally, so stop uploading them.
+
+
+                Check the remaining logs for SIGN_API_KEY before the upload. A
+                match
+
+                fails the step, lists only the file paths, and blocks the
+                upload.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+          version: balena-yocto-scripts-1.45.1
+          title: ""
+          date: 2026-12-18T10:01:54.773Z
+  version: 9.0.6+rev4
+  title: ""
+  date: 2026-12-18T15:50:23.109Z
+- commits:
     - subject: "workflows: enable workflow call trigger"
       hash: 6f20f00a8a69924e97beb5e8dbfaf4aa58583330
       body: ""
