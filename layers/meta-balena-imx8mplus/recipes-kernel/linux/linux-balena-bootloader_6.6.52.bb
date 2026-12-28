@@ -58,6 +58,11 @@ SRC_URI:append:iot-gate-imx8plus = " \
     file://0105-add-mdpcb-m2tpm-device-tree.patch \
 "
 
+# The device tree of the bootloader kernel is passed on by kexec
+SRC_URI:append = " \
+    file://0107-ucm-imx8m-plus-disable-eee-on-eqos.patch \
+"
+
 BALENA_CONFIGS_DEPS[secureboot] += " \
     CONFIG_MODULE_SIG_FORMAT=y \
     CONFIG_PKCS7_MESSAGE_PARSER=y \

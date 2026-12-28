@@ -1,0 +1,41 @@
+From 6a6b1bdd412c85f073cbed6bd215aadda578380f Mon Sep 17 00:00:00 2001
+From: Niels Vanmassenhove
+ <169238824+NielsVanmassenhove@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 18:00:32 +0000
+Subject: [PATCH 1/2] arm64: dts: compulab: ucm-imx8m-plus: disable EEE on the
+ eqos port
+
+The i.MX8MP wires the LPI interrupt of the EQOS MAC into its main
+interrupt line. The interrupt is cleared in the receive clock domain, so
+it stays active while the PHY has stopped that clock, and the CPU takes
+interrupts it cannot clear. Mainline therefore disables EEE for the
+i.MX8MP in the stmmac driver, in commits 187b00a26679 ("net: stmmac:
+provide flag to disable EEE") and 394863097e36 ("net: stmmac: imx:
+Disable EEE").
+
+The device tree already keeps EEE off at 1000 Mbit/s, but a link at
+100 Mbit/s still negotiates it. On an IOT-GATE-IMX8PLUS at 100 Mbit/s the
+eqos interrupt fired about 122,000 times per second on CPU0, for up to
+more than a second at a time.
+
+Mark 100BASE-TX EEE as broken as well, so the PHY does not advertise EEE
+at all. The mainline commits rely on later stmmac and phylink changes
+that 6.6 does not have.
+
+Upstream-status: Inappropriate [6.6 only, mainline disables EEE in the driver]
+---
+ arch/arm64/boot/dts/compulab/ucm-imx8m-plus.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/boot/dts/compulab/ucm-imx8m-plus.dtsi b/arch/arm64/boot/dts/compulab/ucm-imx8m-plus.dtsi
+index 04ca073af..51245995f 100644
+--- a/arch/arm64/boot/dts/compulab/ucm-imx8m-plus.dtsi
++++ b/arch/arm64/boot/dts/compulab/ucm-imx8m-plus.dtsi
+@@ -99,6 +99,7 @@ eqosphy: eqos-phy@0 {
+ 			reset-assert-us = <10000>;
+ 			reset-deassert-us = <80000>;
+ 			reg = <0>;
++			eee-broken-100tx;
+ 			eee-broken-1000t;
+ 			realtek,clkout-disable;
+ 			realtek,led-modes = <

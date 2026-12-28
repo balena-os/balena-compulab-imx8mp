@@ -6,6 +6,10 @@ DEPENDS += "rsync-native"
 
 SRC_URI:append = "file://balena.cfg"
 
+SRC_URI:append = " \
+    file://0107-ucm-imx8m-plus-disable-eee-on-eqos.patch \
+"
+
 KERNEL_PACKAGE_NAME="kernel"
 
 SCMVERSION="n"
